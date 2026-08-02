@@ -1,9 +1,17 @@
-let mySprite3: Sprite = null
-let mySprite2: Sprite = null
-let statusbar = statusbars.create(20, 4, StatusBarKind.Health)
-statusbar.attachToSprite(mySprite2)
-let statusbar2 = statusbars.create(20, 4, StatusBarKind.Health)
-statusbar.attachToSprite(mySprite3)
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile0`, function (sprite, location) {
+    info.changeLifeBy(-1)
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile1`, function (sprite, location) {
+    info.changeLifeBy(-1)
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile`, function (sprite, location) {
+    info.changeLifeBy(-1)
+})
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+    info.changeLifeBy(222)
+    sprites.destroy(otherSprite)
+})
+info.setLife(1111111)
 tiles.setCurrentTilemap(tilemap`level2`)
 let mySprite = sprites.create(img`
     .............ccfff..............
@@ -23,10 +31,11 @@ let mySprite = sprites.create(img`
     ........ccccfcdbbcc........fff..
     .............fffff..............
     `, SpriteKind.Player)
+mySprite.startEffect(effects.trail)
 mySprite.setPosition(68, 54)
 scene.cameraFollowSprite(mySprite)
 controller.moveSprite(mySprite)
-mySprite2 = sprites.create(img`
+let mySprite2 = sprites.create(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . . c c c c . . . . 
     . . . . . . c c d d d d c . . . 
@@ -44,8 +53,9 @@ mySprite2 = sprites.create(img`
     . . . . . . f f f f d d d c . . 
     . . . . . . . . . . c c c . . . 
     `, SpriteKind.Food)
+mySprite2.setVelocity(50, 50)
 mySprite2.setPosition(132, 41)
-mySprite3 = sprites.create(img`
+let mySprite3 = sprites.create(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . c c c c c c . . . 
     . . . . . . c 5 5 5 5 5 c c . . 
@@ -63,6 +73,7 @@ mySprite3 = sprites.create(img`
     . . . . . f f f 5 5 5 5 5 f . . 
     . . . . . . . . f f f f f f . . 
     `, SpriteKind.Food)
+mySprite3.setVelocity(30, 50)
 mySprite3.setPosition(36, 82)
 let mySprite4 = sprites.create(img`
     . . . . . . . . . . . . . . . . 
@@ -82,6 +93,7 @@ let mySprite4 = sprites.create(img`
     . . . . . f f f f f c c c . . . 
     . . . . . . . . . . . . . . . . 
     `, SpriteKind.Food)
+mySprite4.setVelocity(100, 50)
 let mySprite5 = sprites.create(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . . c c c c c . . . 
@@ -100,6 +112,7 @@ let mySprite5 = sprites.create(img`
     . . . . . f f f 5 5 5 5 5 f . . 
     . . . . . . . . f f f f f f . . 
     `, SpriteKind.Food)
+mySprite5.setVelocity(-30, 50)
 let mySprite6 = sprites.create(img`
     . . . . . . . . . c c c c c . . 
     . . . . . . c c c 5 5 5 5 c c . 
@@ -118,6 +131,7 @@ let mySprite6 = sprites.create(img`
     . . . . . . . f f f f f f . . . 
     . . . . . . . . . . . . . . . . 
     `, SpriteKind.Food)
+mySprite6.setVelocity(0, 100)
 let mySprite7 = sprites.create(img`
     . . . . . . . . c c c c . . . . 
     . . . . . . c c d d d d c . . . 
@@ -136,6 +150,7 @@ let mySprite7 = sprites.create(img`
     . . . . . . . . . . c c c . . . 
     . . . . . . . . . . . . . . . . 
     `, SpriteKind.Food)
+mySprite7.setVelocity(20, 50)
 let mySprite8 = sprites.create(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . . . c c c c . . . 
@@ -154,3 +169,23 @@ let mySprite8 = sprites.create(img`
     . . . . . . f f f f d d d c . . 
     . . . . . . . . . . c c c . . . 
     `, SpriteKind.Food)
+mySprite8.setVelocity(50, 50)
+let mySprite9 = sprites.create(img`
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . c c c c . . . 
+    . . . . . . . c c d d d d c . . 
+    . . . . . c c c c c c d d c . . 
+    . . . c c c 4 4 4 4 d c c c c c 
+    . . c 4 4 1 4 4 4 4 4 1 c c 4 f 
+    . c 4 4 4 4 1 4 4 4 4 d 1 f 4 f 
+    f 4 4 4 4 4 1 4 4 4 4 4 1 f 4 f 
+    f 4 4 f 4 4 1 4 c f 4 4 1 4 4 f 
+    f 4 4 4 4 4 1 c 4 f 4 4 1 f f f 
+    . f 4 4 4 4 1 4 4 f 4 4 d f . . 
+    . . f 4 4 1 4 c c 4 4 d f . . . 
+    . . . f d 4 4 4 4 4 4 c f . . . 
+    . . . . f f 4 4 4 4 c d b c . . 
+    . . . . . . f f f f d d d c . . 
+    . . . . . . . . . . c c c . . . 
+    `, SpriteKind.Food)
+mySprite9.setVelocity(-10, -100)
